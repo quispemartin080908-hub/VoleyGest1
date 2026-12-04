@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoleyGest - Cartelera de Avisos</title>
+  <link rel="icon" href="imagen/Logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/EstiloPanel.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .header-modulo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .header-modulo h1 {
+      font-size: 26px;
+      color: #fff;
+      margin: 0;
+    }
+
+    /* Formulario para publicar (Solo Admin) */
+    .form-aviso-box {
+      background: rgba(0, 30, 60, 0.9);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      padding: 24px;
+      border-radius: 14px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .form-aviso-box h3 {
+      color: #00d2ff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; color: #87cefa; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 11px;
+      background: rgba(0, 20, 40, 0.9);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group textarea { resize: vertical; height: 90px; }
+    .form-group input:focus, .form-group textarea:focus { border-color: #00d2ff; }
+
+    /* Tarjetas del Tablón de Avisos */
+    .grid-avisos {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card-aviso {
+      background: rgba(0, 30, 60, 0.85);
+      border: 1px solid rgba(0, 210, 255, 0.25);
+      border-left: 4px solid #00d2ff;
+      border-radius: 12px;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .card-aviso h3 {
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-aviso p {
+      color: #d0e8ff;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 15px;
+      white-space: pre-line;
+    }
+    .aviso-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #87cefa;
+      border-top: 1px solid rgba(0, 210, 255, 0.15);
+      padding-top: 12px;
+    }
+    .btn-eliminar-aviso {
+      background: rgba(255, 71, 87, 0.15);
+      color: #ff4757;
+      border: 1px solid #ff4757;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-eliminar-aviso:hover {
+      background: #ff4757;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  
+  <div class="sidebar">
+    <div class="logo">
+      <img src="imagen/Logo.png" alt="Logo VoleyGest">
+      <span>VoleyGest</span>
+    </div>
+    <nav class="nav-menu">
+      <a href="Panel.html" class="nav-item" id="inicioBtn"><i class="fas fa-home"></i><span>Inicio</span></a>
+      <a href="estadisticas.html" class="nav-item" id="estadisticasBtn"><i class="fas fa-chart-line"></i><span>Control Personal</span></a>
+      <a href="jugadores.html" class="nav-item" id="jugadoresBtn"><i class="fas fa-users"></i><span>Jugadores</span></a>
+      <a href="avisos.html" class="nav-item active" id="avisosBtn"><i class="fas fa-bullhorn"></i><span>Avisos</span></a>
+      <a href="configuracion.html" class="nav-item" id="configuracionBtn"><i class="fas fa-user-shield"></i><span>Usuarios y Roles</span></a>
+      <a href="index.html" class="nav-item" id="logoutBtn" onclick="localStorage.clear();"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></a>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="content" style="padding-top: 30px;">
+      
+      <div class="header-modulo">
+        <div>
+          <h1>Tablón de Comunicados</h1>
+          <p style="color: #87cefa; font-size: 14px; margin: 5px 0 0 0;">Novedades, avisos y noticias importantes del club</p>
+        </div>
+      </div>
+
+      <!-- Formulario para publicar (Exclusivo Administrador) -->
+      <div id="seccionPublicarAdmin" class="form-aviso-box" style="display: none;">
+        <h3><i class="fas fa-pen-fancy"></i> Publicar Nuevo Comunicado</h3>
+        <div class="form-group">
+          <label>Título del Aviso</label>
+          <input type="text" id="inputTitulo" placeholder="Ej. Suspensión de entrenamientos por lluvia">
+        </div>
+        <div class="form-group">
+          <label>Mensaje o Novedad</label>
+          <textarea id="inputMensaje" placeholder="Escribe los detalles completos del comunicado..."></textarea>
+        </div>
+        <button onclick="publicarAviso()" class="btn-save" style="width: 100%;"><i class="fas fa-paper-plane"></i> Publicar en el Tablón</button>
+      </div>
+
+      <!-- Contenedor del Tablón -->
+      <div id="contenedorAvisos" class="grid-avisos">
+        <p style="color: #87cefa; text-align: center; padding: 20px;">Cargando comunicados...</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/proteccion.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    const rolActual = localStorage.getItem('voleygest_rol') || 'Jugador';
+    const usuarioActual = localStorage.getItem('voleygest_usuario') || 'Entrenador';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (rolActual === 'Administrador') {
+        document.getElementById('seccionPublicarAdmin').style.display = 'block';
+      }
+      await cargarAvisos();
+    });
+
+    async function cargarAvisos() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('avisos')
+          .select('*')
+          .order('id', { ascending: false });
+
+        if (error) {
+          console.error('Error al cargar avisos:', error);
+          return;
+        }
+
+        renderizarAvisos(data || []);
+      } catch (err) {
+        console.error('Error de conexión:', err);
+      }
+    }
+
+    function renderizarAvisos(avisos) {
+      const contenedor = document.getElementById('contenedorAvisos');
+      contenedor.innerHTML = '';
+
+      if (avisos.length === 0) {
+        contenedor.innerHTML = `<p style="color: #87cefa; text-align: center; padding: 20px;">No hay comunicados publicados en este momento.</p>`;
+        return;
+      }
+
+      avisos.forEach(a => {
+        contenedor.innerHTML += `
+          <div class="card-aviso">
+            <h3>
+              <span><i class="fas fa-bullhorn" style="color: #00d2ff; margin-right: 8px;"></i> ${a.titulo}</span>
+            </h3>
+            <p>${a.mensaje}</p>
+            <div class="aviso-footer">
+              <span><i class="fas fa-user-shield"></i> Publicado por: <strong>${a.autor || 'Administración'}</strong></span>
+              ${rolActual === 'Administrador' ? `
+                <button class="btn-eliminar-aviso" onclick="eliminarAviso(${a.id})">
+                  <i class="fas fa-trash-alt"></i> Eliminar
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    async function publicarAviso() {
+      const titulo = document.getElementById('inputTitulo').value.trim();
+      const mensaje = document.getElementById('inputMensaje').value.trim();
+
+      if (!titulo || !mensaje) {
+        alert('Por favor completa tanto el título como el mensaje del aviso.');
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from('avisos')
+        .insert([{ titulo, mensaje, autor: usuarioActual }]);
+
+      if (error) {
+        alert('Error al publicar el aviso: ' + error.message);
+        return;
+      }
+
+      document.getElementById('inputTitulo').value = '';
+      document.getElementById('inputMensaje').value = '';
+      await cargarAvisos();
+    }
+
+    async function eliminarAviso(id) {
+      if (!confirm('¿Estás seguro de eliminar este comunicado del tablón?')) return;
+
+      const { error } = await supabaseClient
+        .from('avisos')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('Error al eliminar: ' + error.message);
+        return;
+      }
+
+      await cargarAvisos();
+    }
+  </script>
+</body>
+</html>

@@ -1,202 +1,313 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoleyGest - Control de Asistencia</title>
-<link rel="icon" href="imagen/Logo.png" type="imagen/x-icon">
-<link rel="stylesheet" href="css/EstiloPanel.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-.badge-asistencia {
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-.badge-presente { background: rgba(46, 213, 115, 0.2); color: #2ed573; border: 1px solid #2ed573; }
-.badge-ausente { background: rgba(255, 71, 87, 0.2); color: #ff4757; border: 1px solid #ff4757; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoleyGest - Control de Asistencia</title>
+    <link rel="icon" href="imagen/Logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/EstiloPanel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .badge-p { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; background: rgba(46, 213, 115, 0.2); color: #2ed573; border: 1px solid #2ed573; }
+        .badge-a { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; background: rgba(255, 71, 87, 0.2); color: #ff4757; border: 1px solid #ff4757; }
+        .grid-generos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
+        @media (max-width: 900px) { .grid-generos { grid-template-columns: 1fr; } }
+        .categoria-titulo { color: #00d2ff; background: rgba(0,210,255,0.1); padding: 10px 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 16px; font-weight: bold; }
+        .grid-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .tarjeta { background: rgba(0, 30, 60, 0.9); border: 1px solid rgba(0, 210, 255, 0.3); border-radius: 10px; padding: 15px; text-align: center; cursor: pointer; color: #fff; transition: transform 0.2s, border-color 0.2s; }
+        .tarjeta:hover { border-color: #00d2ff; transform: translateY(-3px); }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-content { background: #001e3c; border: 1px solid #00d2ff; padding: 25px; border-radius: 12px; width: 90%; max-width: 650px; color: #fff; position: relative; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        .filtros-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            background: rgba(0, 30, 60, 0.85);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        @media (max-width: 768px) { .filtros-container { grid-template-columns: 1fr; } }
+        .filtro-group label { display: block; color: #87cefa; font-size: 11px; font-weight: bold; margin-bottom: 5px; text-transform: uppercase; }
+        .filtro-input, .filtro-select {
+            width: 100%; padding: 10px 12px;
+            background: rgba(0, 20, 40, 0.9);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            border-radius: 8px; color: #fff; font-size: 14px; outline: none;
+        }
+
+        .btn-volver-panel {
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid #00d2ff;
+            color: #00d2ff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .btn-volver-panel:hover { background: rgba(0, 210, 255, 0.2); }
+
+        #fechaAsistencia {
+            padding: 8px 12px;
+            background: rgba(0, 20, 40, 0.9);
+            border: 2px solid #00d2ff;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+        }
+        #fechaAsistencia::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-<div id="particles-js"></div>
-<div class="sidebar">
-    <div class="logo">
-        <img src="imagen/Logo.png" alt="Logo VoleyGest">
-        <span>VoleyGest</span>
+    <div id="particles-js"></div>
+    <div class="sidebar">
+        <div class="logo"><img src="imagen/Logo.png" alt="Logo"><span>VoleyGest</span></div>
+        <nav class="nav-menu">
+            <a href="Panel.html" class="nav-item"><i class="fas fa-home"></i><span>Inicio</span></a>
+            <a href="estadisticas.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Control Personal</span></a>
+            <a href="Jugadores.html" class="nav-item"><i class="fas fa-users"></i><span>Jugadores</span></a>
+            <a href="configuracion.html" class="nav-item"><i class="fas fa-cog"></i><span>Usuarios y Roles</span></a>
+            <a href="index.html" class="nav-item" onclick="localStorage.clear();"><i class="fas fa-sign-out-alt"></i><span>Salir</span></a>
+        </nav>
     </div>
-    <nav class="nav-menu">
-        <a href="Panel.html" class="nav-item" id="inicioBtn"><i class="fas fa-home"></i><span>Inicio</span></a>
-        <a href="estadisticas.html" class="nav-item" id="estadisticasBtn"><i class="fas fa-chart-line"></i><span>Control Personal</span></a>
-        <a href="usuarios.html" class="nav-item" id="usuariosBtn"><i class="fas fa-users"></i><span>Usuarios</span></a>
-        <a href="configuracion.html" class="nav-item" id="configuracionBtn"><i class="fas fa-cog"></i><span>Configuración</span></a>
-        <a href="index.html" class="nav-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></a>
-    </nav>
-</div>
-
-<div class="main-content">
-    <div class="top-bar" style="display: flex; justify-content: space-between; align-items: center;">
-        <div class="welcome-text" style="font-size: 16px;">
-            ¡Bienvenido, <span id="welcomeUser" style="color: #00d2ff; font-weight: bold;">Martín Quispe</span>!
-        </div>
-        <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
-            <i class="fas fa-user-circle"></i>
-            <span>Jugador</span>
-        </div>
-    </div>
-
-    <div class="content">
-        <div class="flex-header">
-            <h1>Control de Asistencia Diaria</h1>
-            <div style="display: flex; gap: 10px;">
-                <button class="btn-secondary" onclick="marcarTodos(true)"><i class="fas fa-check-double"></i> Todos Presentes</button>
-                <button class="btn-secondary" onclick="marcarTodos(false)"><i class="fas fa-times"></i> Limpiar</button>
-            </div>
-        </div>
-        <p class="subtext">Lista de control oficial para el entrenamiento de hoy (<span id="fechaHoy"></span>).</p>
-
-        <!-- Tarjetas de Estadísticas de Asistencia -->
-        <div class="stats-grid" style="margin-bottom: 25px;">
-            <div class="stat-item">
-                <div class="stat-value" id="totalPresentes">2</div>
-                <div class="stat-label">Presentes</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value" id="totalAusentes" style="color: #ff4757;">1</div>
-                <div class="stat-label">Ausentes</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value" id="porcentajePresentismo" style="color: #00d2ff;">67%</div>
-                <div class="stat-label">Índice de Presentismo</div>
-            </div>
-        </div>
-
-        <!-- Tabla Interactiva de Asistencia -->
-        <table class="user-table">
-            <thead>
-                <tr>
-                    <th>Jugador</th>
-                    <th>Categoría</th>
-                    <th>Posición</th>
-                    <th>Estado de Asistencia</th>
-                </tr>
-            </thead>
-            <tbody id="tablaAsistencia">
-                <tr>
-                    <td><strong>Martín Quispe</strong></td>
-                    <td>Primera División</td>
-                    <td>Armador</td>
-                    <td>
-                        <label class="checkbox-label" style="cursor: pointer;">
-                            <input type="checkbox" checked class="checkbox-margin check-asistencia" onchange="calcularAsistencia()"> 
-                            <span class="badge-asistencia badge-presente">Presente</span>
-                        </label>
-                    </td>
-                </tr>
-                <tr>
-                    <td><strong>Calle Yago</strong></td>
-                    <td>Primera División</td>
-                    <td>Central</td>
-                    <td>
-                        <label class="checkbox-label-absent" style="cursor: pointer;">
-                            <input type="checkbox" class="checkbox-margin check-asistencia" onchange="calcularAsistencia()"> 
-                            <span class="badge-asistencia badge-ausente">Ausente</span>
-                        </label>
-                    </td>
-                </tr>
-                <tr>
-                    <td><strong>Reinoso Nahuel</strong></td>
-                    <td>Primera División</td>
-                    <td>Opuesto</td>
-                    <td>
-                        <label class="checkbox-label" style="cursor: pointer;">
-                            <input type="checkbox" checked class="checkbox-margin check-asistencia" onchange="calcularAsistencia()"> 
-                            <span class="badge-asistencia badge-presente">Presente</span>
-                        </label>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <button onclick="guardarAsistenciaOficial()" class="btn-save btn-margin-top" style="width: 100%;">
-            <i class="fas fa-clipboard-check"></i> Guardar y Registrar Asistencia en el Sistema
-        </button>
-    </div>
-</div>
-
-<script>
-// Mostrar fecha actual en el subtítulo
-document.getElementById('fechaHoy').innerText = new Date().toLocaleDateString('es-AR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-
-function calcularAsistencia() {
-    const checkboxes = document.querySelectorAll('.check-asistencia');
-    let presentes = 0;
-    let ausentes = 0;
-
-    checkboxes.forEach(chk => {
-        const badge = chk.nextElementSibling;
-        if (chk.checked) {
-            presentes++;
-            badge.className = "badge-asistencia badge-presente";
-            badge.innerText = "Presente";
-        } else {
-            ausentes++;
-            badge.className = "badge-asistencia badge-ausente";
-            badge.innerText = "Ausente";
-        }
-    });
-
-    const total = checkboxes.length;
-    const porcentaje = total > 0 ? Math.round((presentes / total) * 100) : 0;
-
-    document.getElementById('totalPresentes').innerText = presentes;
-    document.getElementById('totalAusentes').innerText = ausentes;
-    document.getElementById('porcentajePresentismo').innerText = porcentaje + '%';
-}
-
-function marcarTodos(estado) {
-    const checkboxes = document.querySelectorAll('.check-asistencia');
-    checkboxes.forEach(chk => {
-        chk.checked = estado;
-    });
-    calcularAsistencia();
-}
-
-async function guardarAsistenciaOficial() {
-    const checkboxes = document.querySelectorAll('.check-asistencia');
     
-    try {
-        // Recorremos cada checkbox de la tabla para guardarlo en Supabase
-        for (const chk of checkboxes) {
-            const estadoTexto = chk.checked ? 'Presente' : 'Ausente';
-            
-            const { error } = await supabaseClient
-                .from('asistencias')
-                .insert([
-                    { 
-                        estado_asistencia: estadoTexto,
-                        fecha: new Date().toISOString().split('T')[0]
-                    }
-                ]);
+    <div class="main-content">
+        <!-- Contenedor superior para Administrador -->
+        <div id="seccionFechaAdmin" style="display: flex; justify-content: flex-end; align-items: center; padding: 15px 30px 0 30px;">
+            <input type="date" id="fechaAsistencia">
+        </div>
 
-            if (error) {
-                console.error('Error al guardar asistencia:', error);
+        <div class="content" style="padding-top: 10px;">
+            <a href="Panel.html" class="btn-volver-panel"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
+            
+            <h1 id="tituloAsistenciaPagina">Control de Asistencia</h1>
+
+            <!-- Panel de Marcado (Exclusivo para Administrador) -->
+            <div id="panelAdminMarcado">
+                <div class="filtros-container">
+                    <div class="filtro-group">
+                        <label><i class="fas fa-search"></i> Búsqueda rápida por nombre o DNI</label>
+                        <input type="text" id="inputBuscarAsis" class="filtro-input" placeholder="Escribe para filtrar jugadores..." oninput="renderizarSeccionesAsistencia()">
+                    </div>
+                    <div class="filtro-group">
+                        <label><i class="fas fa-filter"></i> Filtrar por Categoría</label>
+                        <select id="filtroCategoriaAsis" class="filtro-select" onchange="renderizarSeccionesAsistencia()">
+                            <option value="todos">Todas las categorías</option>
+                            <option value="Sub-16 Formativas">Sub-16 Formativas</option>
+                            <option value="Sub-18">Sub-18</option>
+                            <option value="Primera División">Primera División</option>
+                            <option value="Mayores Mixto">Mayores Mixto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="contenedorAsistenciaLista"><p style="color: #87cefa;">Cargando jugadores...</p></div>
+
+                <button onclick="guardarAsistencia()" class="btn-save btn-margin-top" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-save"></i> Guardar Asistencia
+                </button>
+            </div>
+
+            <!-- Sección de Historial / Tarjetas de Asistencia (Visible para todos) -->
+            <div class="stats-section" style="margin-top: 30px;">
+                <h2 id="tituloHistorialAsis"><i class="fas fa-calendar-alt"></i> Registro de asistencias</h2>
+                <div id="gridTarjetas" class="grid-tarjetas"><p style="color: #87cefa;">Sin tarjetas aún.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ver Detalle de Tarjeta -->
+    <div id="modalDetalle" class="modal">
+        <div class="modal-content">
+            <span onclick="document.getElementById('modalDetalle').style.display='none'" style="position: absolute; right: 20px; top: 15px; cursor: pointer; font-size: 24px; color:#00d2ff;">&times;</span>
+            <h3 id="modalTitulo" style="color: #00d2ff; margin-bottom: 20px;"><i class="fas fa-clipboard-list"></i> Detalle</h3>
+            <div id="modalDetalleContenido"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/config.js"></script>
+    <script>
+        const inputFecha = document.getElementById('fechaAsistencia');
+        if (inputFecha) inputFecha.valueAsDate = new Date();
+
+        let listaJugadores = [];
+        const cats = ['Sub-16 Formativas', 'Sub-18', 'Primera División', 'Mayores Mixto'];
+
+        async function iniciar() {
+            const rol = localStorage.getItem('voleygest_rol') || 'Jugador';
+            
+            // Ocultamos elementos de marcado si es Jugador
+            const panelAdmin = document.getElementById('panelAdminMarcado');
+            const seccionFecha = document.getElementById('seccionFechaAdmin');
+
+            if (rol !== 'Administrador') {
+                if (panelAdmin) panelAdmin.style.display = 'none';
+                if (seccionFecha) seccionFecha.style.display = 'none';
+                document.getElementById('tituloAsistenciaPagina').textContent = 'Historial de Asistencias del Club';
+            } else {
+                if (panelAdmin) panelAdmin.style.display = 'block';
+                if (seccionFecha) seccionFecha.style.display = 'flex';
             }
+
+            const { data } = await supabaseClient.from('jugadores').select('*');
+            listaJugadores = data || [];
+            
+            if (rol === 'Administrador') {
+                renderizarSeccionesAsistencia();
+            }
+            
+            cargarTarjetas();
         }
 
-        alert('¡Asistencias guardadas y sincronizadas con Supabase con éxito!');
-        window.location.href = 'Panel.html';
+        function renderizarSeccionesAsistencia() {
+            const cont = document.getElementById('contenedorAsistenciaLista');
+            if (!cont) return;
+            cont.innerHTML = '';
 
-    } catch (err) {
-        console.error('Error de conexión:', err);
-        alert('Hubo un problema al conectar con la base de datos.');
-    }
-}
-</script>
-<!-- Scripts externos corregidos con la ruta correcta -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./js/config.js"></script>
-<script src="./js/api.js"></script>
-<script src="./js/main.js"></script>
+            if (listaJugadores.length === 0) {
+                cont.innerHTML = '<p style="color: #ff4757; text-align:center;">No hay jugadores registrados.</p>';
+                return;
+            }
+
+            const texto = document.getElementById('inputBuscarAsis').value.toLowerCase().trim();
+            const catFiltro = document.getElementById('filtroCategoriaAsis').value;
+
+            const jugadoresFiltrados = listaJugadores.filter(j => {
+                const nombre = (j.nombre_completo || j.usuario || '').toLowerCase();
+                const dni = (j.dni || '').toLowerCase();
+                const categoria = (j.categoria || '');
+
+                const coincideTexto = nombre.includes(texto) || dni.includes(texto);
+                const coincideCat = (catFiltro === 'todos') || categoria.toLowerCase().includes(catFiltro.toLowerCase());
+
+                return coincideTexto && coincideCat;
+            });
+
+            if (jugadoresFiltrados.length === 0) {
+                cont.innerHTML = '<p style="color: #ff4757; text-align:center;">No se encontraron jugadores con los filtros aplicados.</p>';
+                return;
+            }
+
+            const grupos = [...cats, 'Sin Categoría'];
+            grupos.forEach(cat => {
+                const jugCat = cat === 'Sin Categoría'
+                    ? jugadoresFiltrados.filter(j => !cats.some(c => (j.categoria || '').toLowerCase().includes(c.toLowerCase())))
+                    : jugadoresFiltrados.filter(j => (j.categoria || '').toLowerCase().includes(cat.toLowerCase()));
+
+                if (jugCat.length === 0) return;
+
+                const fem = jugCat.filter(j => (j.genero || '').toLowerCase() === 'femenino');
+                const masc = jugCat.filter(j => !fem.includes(j));
+
+                cont.innerHTML += `<div class="categoria-titulo"><i class="fas fa-layer-group"></i> ${cat}</div>`;
+                cont.innerHTML += `
+                    <div class="grid-generos">
+                        <div>
+                            <h4 style="color:#87cefa; margin-bottom:8px;"><i class="fas fa-mars"></i> Masculino</h4>
+                            <table class="user-table"><thead><tr><th>Jugador</th><th>Pos</th><th>Estado</th></tr></thead>
+                            <tbody>${crearFilas(masc)}</tbody></table>
+                        </div>
+                        <div>
+                            <h4 style="color:#87cefa; margin-bottom:8px;"><i class="fas fa-venus"></i> Femenino</h4>
+                            <table class="user-table"><thead><tr><th>Jugador</th><th>Pos</th><th>Estado</th></tr></thead>
+                            <tbody>${crearFilas(fem)}</tbody></table>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function crearFilas(jugs) {
+            if (jugs.length === 0) return '<tr><td colspan="3" style="text-align:center; color:#87cefa;">Sin registros</td></tr>';
+            return jugs.map(j => `
+                <tr>
+                    <td><strong>${j.nombre_completo || j.usuario}</strong></td>
+                    <td>${j.posicion || 'Gen'}</td>
+                    <td><label><input type="checkbox" checked class="chk-asis" data-id="${j.id}" onchange="this.nextElementSibling.innerText = this.checked ? 'Presente' : 'Ausente'; this.nextElementSibling.className = this.checked ? 'badge-p' : 'badge-a';"><span class="badge-p">Presente</span></label></td>
+                </tr>
+            `).join('');
+        }
+
+        async function guardarAsistencia() {
+            const fecha = document.getElementById('fechaAsistencia').value;
+            if(!fecha) return alert('Selecciona fecha');
+            await supabaseClient.from('asistencias').delete().eq('fecha', fecha);
+            for(const chk of document.querySelectorAll('.chk-asis')) {
+                await supabaseClient.from('asistencias').insert([{ jugador_id: chk.dataset.id, estado_asistencia: chk.checked ? 'Presente' : 'Ausente', fecha: fecha }]);
+            }
+            alert('¡Guardado con éxito!');
+            cargarTarjetas();
+        }
+
+        async function cargarTarjetas() {
+            const { data } = await supabaseClient.from('asistencias').select('fecha');
+            const grid = document.getElementById('gridTarjetas');
+            if(!data || data.length === 0) { grid.innerHTML = '<p style="color: #87cefa;">Sin tarjetas aún.</p>'; return; }
+            grid.innerHTML = [...new Set(data.map(d => d.fecha))].map(f => `<div class="tarjeta" onclick="verDetalle('${f}')"><i class="fas fa-calendar-check" style="font-size:24px; color:#00d2ff; margin-bottom:8px;"></i><h4>${f}</h4></div>`).join('');
+        }
+
+        async function verDetalle(fecha) {
+            document.getElementById('modalTitulo').innerHTML = `<i class="fas fa-calendar-check"></i> Asistencia del ${fecha}`;
+            const { data } = await supabaseClient.from('asistencias').select('*').eq('fecha', fecha);
+            const cont = document.getElementById('modalDetalleContenido');
+            cont.innerHTML = '';
+
+            const grupos = [...cats, 'Sin Categoría'];
+            grupos.forEach(cat => {
+                const jugCat = cat === 'Sin Categoría'
+                    ? listaJugadores.filter(j => !cats.some(c => (j.categoria || '').toLowerCase().includes(c.toLowerCase())))
+                    : listaJugadores.filter(j => (j.categoria || '').toLowerCase().includes(cat.toLowerCase()));
+
+                if (jugCat.length === 0) return;
+
+                const fem = jugCat.filter(j => (j.genero || '').toLowerCase() === 'femenino');
+                const masc = jugCat.filter(j => !fem.includes(j));
+
+                cont.innerHTML += `<div class="categoria-titulo"><i class="fas fa-layer-group"></i> ${cat}</div>`;
+                cont.innerHTML += `
+                    <div class="grid-generos">
+                        <div>
+                            <h4 style="color:#87cefa; margin-bottom:8px;"><i class="fas fa-mars"></i> Masculino</h4>
+                            <table class="user-table"><thead><tr><th>Jugador</th><th>Estado</th></tr></thead><tbody>${crearFilasDetalle(masc, data)}</tbody></table>
+                        </div>
+                        <div>
+                            <h4 style="color:#87cefa; margin-bottom:8px;"><i class="fas fa-venus"></i> Femenino</h4>
+                            <table class="user-table"><thead><tr><th>Jugador</th><th>Estado</th></tr></thead><tbody>${crearFilasDetalle(fem, data)}</tbody></table>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('modalDetalle').style.display = 'flex';
+        }
+
+        function crearFilasDetalle(jugs, regs) {
+            if (jugs.length === 0) return '<tr><td colspan="2" style="text-align:center; color:#87cefa;">Sin registros</td></tr>';
+            return jugs.map(j => {
+                const r = regs.find(item => item.jugador_id == j.id);
+                const estado = r ? r.estado_asistencia : 'Ausente';
+                const cls = estado === 'Presente' ? 'badge-p' : 'badge-a';
+                return `<tr><td><strong>${j.nombre_completo || j.usuario}</strong></td><td><span class="${cls}">${estado}</span></td></tr>`;
+            }).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', iniciar);
+    </script>
+    <script src="js/proteccion.js"></script>
 </body>
 </html>

@@ -1,95 +1,161 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoleyGest - Registrar Jugador</title>
-<link rel="icon" href="imagen/Logo.png" type="imagen/x-icon">
-<link rel="stylesheet" href="css/EstiloPanel.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-.alerta-exito {
-    display: none;
-    background: rgba(46, 213, 115, 0.2);
-    border: 1px solid #2ed573;
-    color: #2ed573;
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    font-weight: bold;
-    text-align: center;
-}
-.select-custom {
-    width: 100%;
-    padding: 12px;
-    background: rgba(0, 20, 40, 0.8);
-    border: 1px solid rgba(0, 210, 255, 0.3);
-    border-radius: 8px;
-    color: #fff;
-    font-size: 15px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoleyGest - Registrar Jugador</title>
+    <link rel="icon" href="imagen/Logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/EstiloPanel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .alerta-exito { display: none; background: rgba(46, 213, 115, 0.2); border: 1px solid #2ed573; color: #2ed573; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+        .select-custom { width: 100%; padding: 12px; background: rgba(0, 20, 40, 0.9); border: 1px solid rgba(0, 210, 255, 0.3); border-radius: 8px; color: #fff; font-size: 15px; outline: none; transition: border-color 0.3s; }
+        .select-custom:focus { border-color: #00d2ff; }
+        
+        /* Botón de volver ubicado exactamente en la esquina superior izquierda */
+        .btn-volver-esquina {
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid #00d2ff;
+            color: #00d2ff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-volver-esquina:hover {
+            background: rgba(0, 210, 255, 0.25);
+            transform: translateX(-2px);
+        }
+
+        /* Contenedor centrado y profesional para el formulario */
+        .registro-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: rgba(0, 25, 50, 0.85);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            border-radius: 14px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        .registro-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .registro-header h1 {
+            color: #00d2ff;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: #87cefa;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 20, 40, 0.9);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus {
+            border-color: #00d2ff;
+        }
+        .btn-registro-pro {
+            background: linear-gradient(135deg, #00d2ff, #0077ff);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        .btn-registro-pro:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
+        }
+    </style>
 </head>
 <body>
-<div id="particles-js"></div>
-<div class="sidebar">
-    <div class="logo">
-        <img src="imagen/Logo.png" alt="Logo VoleyGest">
-        <span>VoleyGest</span>
+    <div id="particles-js"></div>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="imagen/Logo.png" alt="Logo VoleyGest">
+            <span>VoleyGest</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="Panel.html" class="nav-item"><i class="fas fa-home"></i><span>Inicio</span></a>
+            <a href="estadisticas.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Control Personal</span></a>
+            <a href="jugadores.html" class="nav-item"><i class="fas fa-users"></i><span>Jugadores</span></a>
+            <a href="configuracion.html" class="nav-item"><i class="fas fa-cog"></i><span>Usuarios y Roles</span></a>
+            <a href="index.html" class="nav-item"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></a>
+        </nav>
     </div>
-    <nav class="nav-menu">
-        <a href="Panel.html" class="nav-item" id="inicioBtn"><i class="fas fa-home"></i><span>Inicio</span></a>
-        <a href="estadisticas.html" class="nav-item" id="estadisticasBtn"><i class="fas fa-chart-line"></i><span>Control Personal</span></a>
-        <a href="usuarios.html" class="nav-item" id="usuariosBtn"><i class="fas fa-users"></i><span>Usuarios</span></a>
-        <a href="configuracion.html" class="nav-item" id="configuracionBtn"><i class="fas fa-cog"></i><span>Configuración</span></a>
-        <a href="index.html" class="nav-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></a>
-    </nav>
-</div>
+    
+    <div class="main-content">
+        <div class="content" style="padding-top: 20px;">
+            <a href="Panel.html" class="btn-volver-esquina"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
 
-<div class="main-content">
-    <div class="top-bar" style="display: flex; justify-content: space-between; align-items: center;">
-        <div class="welcome-text" style="font-size: 16px;">
-            ¡Bienvenido, <span id="welcomeUser" style="color: #00d2ff; font-weight: bold;">Martín Quispe</span>!
-        </div>
-        <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
-            <i class="fas fa-user-circle"></i>
-            <span>Jugador</span>
-        </div>
-    </div>
+            <div class="registro-container">
+                <div class="registro-header">
+                    <h1><i class="fas fa-user-plus"></i> Registro de Nuevos Jugadores</h1>
+                </div>
 
-    <div class="content">
-        <h1>Registro de Nuevos Jugadores</h1>
-        <p class="subtext">Completa los datos oficiales para dar de alta al deportista en la base de datos de VoleyGest.</p>
-
-        <div id="alertaExito" class="alerta-exito">
-            <i class="fas fa-check-circle"></i> ¡Jugador registrado y sincronizado con éxito!
-        </div>
-
-        <div class="grid-config" style="grid-template-columns: 1fr 1fr;">
-            <!-- Formulario de Inscripción -->
-            <div class="config-box config-box-register" style="max-width: 100%;">
-                <h3><i class="fas fa-user-plus"></i> Formulario de Alta</h3>
-                <form id="formRegistroJugador" onsubmit="registrarJugadorLocal(event)">
+                <div id="alertaExito" class="alerta-exito"><i class="fas fa-check-circle"></i> ¡Jugador registrado con éxito en la base de datos!</div>
+                
+                <form id="formRegistroJugador" onsubmit="registrarJugadorSupabase(event)">
                     <div class="form-group">
-                        <label>Nombre Completo</label>
-                        <input type="text" id="nombreJugador" placeholder="Ej. Sarai Bazan" required>
+                        <label><i class="fas fa-user"></i> Nombre Completo</label>
+                        <input type="text" id="nombreJugador" placeholder="Ejemplo: Sarai Bazan" required>
                     </div>
                     <div class="form-group">
-                        <label>DNI / Documento</label>
-                        <input type="text" id="dniJugador" placeholder="Ej. 45123456" required>
+                        <label><i class="fas id-card"></i> DNI / Documento</label>
+                        <input type="text" id="dniJugador" placeholder="Ejemplo: 45123456" required>
                     </div>
                     <div class="form-group">
-                        <label>Categoría / División</label>
+                        <label><i class="fas fa-venus-mars"></i> Género</label>
+                        <select id="generoJugador" class="select-custom">
+                             <option value=""></option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-layer-group"></i> Categoría / División</label>
                         <select id="categoriaJugador" class="select-custom">
-                            <option value="Primera División">Primera División</option>
-                            <option value="Sub-18 Masculino">Sub-18 Masculino</option>
+                            <option value=""></option>
                             <option value="Sub-16 Formativas">Sub-16 Formativas</option>
+                            <option value="Sub-18">Sub-18</option>
+                            <option value="Primera División">Primera División</option>
                             <option value="Mayores Mixto">Mayores Mixto</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Posición en la cancha</label>
+                        <label><i class="fas fa-volleyball-ball"></i> Posición en la cancha</label>
                         <select id="posicionJugador" class="select-custom">
+                            <option value=""></option>
                             <option value="Armador">Armador</option>
                             <option value="Atacante / Punta">Atacante / Punta</option>
                             <option value="Central">Central</option>
@@ -97,107 +163,44 @@
                             <option value="Líbero">Líbero</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn-save btn-margin-top" style="width: 100%;">
-                        <i class="fas fa-save"></i> Guardar y Registrar Jugador
+                    <button type="submit" class="btn-registro-pro">
+                        <i class="fas fa-save"></i> Guardar Jugador
                     </button>
                 </form>
             </div>
-
-            <!-- Panel de Estadísticas del Registro -->
-            <div class="config-box">
-                <h3><i class="fas fa-info-circle"></i> Información del Sistema</h3>
-                <p style="color: #87cefa; line-height: 1.6; margin-bottom: 20px;">
-                    Al registrar un jugador, el sistema asigna automáticamente un estado <strong>Activo</strong> y habilita su perfil para el control de asistencia y estadísticas individuales.
-                </p>
-                <div class="stat-item" style="margin-bottom: 15px;">
-                    <div class="stat-value" id="totalRegistradosSesion">3</div>
-                    <div class="stat-label">Registrados en esta sesión</div>
-                </div>
-                <button class="btn-secondary" style="width: 100%;" onclick="window.location.href='usuarios.html'">
-                    <i class="fas fa-users"></i> Ver Tabla General de Usuarios
-                </button>
-            </div>
-        </div>
-
-        <!-- Tabla de registros recientes -->
-        <div class="stats-section" style="margin-top: 30px;">
-            <h2><i class="fas fa-list-alt"></i> Jugadores Ingresados Recientemente</h2>
-            <table class="user-table">
-                <thead>
-                    <tr>
-                        <th>Nombre Completo</th>
-                        <th>DNI</th>
-                        <th>Categoría</th>
-                        <th>Posición</th>
-                        <th>Estado</th>
-                    </tr>
-                </thead>
-                <tbody id="tablaRecientes">
-                    <tr>
-                        <td>Martín Quispe</td>
-                        <td>DNI: 45123456</td>
-                        <td><span class="badge badge-trainer">Primera División</span></td>
-                        <td>Armador</td>
-                        <td class="status-active"><i class="fas fa-circle status-icon"></i> Activo</td>
-                    </tr>
-                    <tr>
-                        <td>Calle Yago</td>
-                        <td>DNI: 44987654</td>
-                        <td><span class="badge badge-trainer">Primera División</span></td>
-                        <td>Central</td>
-                        <td class="status-active"><i class="fas fa-circle status-icon"></i> Activo</td>
-                    </tr>
-                </tbody>
-            </table>
         </div>
     </div>
-</div>
 
-<script>
-let contadorRegistros = 2;
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/config.js"></script>
+    <script>
+        async function registrarJugadorSupabase(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('nombreJugador').value.trim();
+            const dni = document.getElementById('dniJugador').value.trim();
+            const genero = document.getElementById('generoJugador').value;
+            const categoria = document.getElementById('categoriaJugador').value;
+            const posicion = document.getElementById('posicionJugador').value;
 
-function registrarJugadorLocal(event) {
-    event.preventDefault();
+            if (!nombre || !dni) return alert('Por favor complete todos los campos obligatorios.');
 
-    const nombre = document.getElementById('nombreJugador').value.trim();
-    const dni = document.getElementById('dniJugador').value.trim();
-    const categoria = document.getElementById('categoriaJugador').value;
-    const posicion = document.getElementById('posicionJugador').value;
+            const { error } = await supabaseClient.from('jugadores').insert([{
+                nombre_completo: nombre,
+                dni: dni,
+                genero: genero,
+                categoria: categoria,
+                posicion: posicion,
+                estado: 'Activo'
+            }]);
 
-    if (!nombre || !dni) {
-        alert('Por favor complete todos los campos obligatorios.');
-        return;
-    }
+            if (error) return alert('Error al registrar: ' + error.message);
 
-    contadorRegistros++;
-    document.getElementById('totalRegistradosSesion').innerText = contadorRegistros;
-
-    // Agregar a la tabla de recientes
-    const tabla = document.getElementById('tablaRecientes');
-    const nuevaFila = `
-        <tr>
-            <td>${nombre}</td>
-            <td>DNI: ${dni}</td>
-            <td><span class="badge badge-trainer">${categoria}</span></td>
-            <td>${posicion}</td>
-            <td class="status-active"><i class="fas fa-circle status-icon"></i> Activo</td>
-        </tr>
-    `;
-    tabla.insertAdjacentHTML('afterbegin', nuevaFila);
-
-    // Mostrar alerta de éxito
-    const alerta = document.getElementById('alertaExito');
-    alerta.style.display = 'block';
-    setTimeout(() => { alerta.style.display = 'none'; }, 4000);
-
-    // Limpiar formulario
-    document.getElementById('formRegistroJugador').reset();
-}
-</script>
-<!-- Scripts externos corregidos con la ruta correcta -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./js/config.js"></script>
-<script src="./js/api.js"></script>
-<script src="./js/main.js"></script>
+            const alerta = document.getElementById('alertaExito');
+            alerta.style.display = 'block';
+            setTimeout(() => { alerta.style.display = 'none'; }, 4000);
+            document.getElementById('formRegistroJugador').reset();
+        }
+    </script>
+    <script src="js/proteccion.js"></script>
 </body>
 </html>

@@ -1,6 +1,3 @@
-/* ==========================================================================
-   1. ESTILOS GENERALES Y BASE
-   ========================================================================== */
 * {
   margin: 0;
   padding: 0;
@@ -22,9 +19,6 @@ body {
   background: linear-gradient(to bottom, #001f3f, #003366);
 }
 
-/* ==========================================================================
-   2. ESTRUCTURA LATERAL (SIDEBAR) Y LOGO CENTRADO
-   ========================================================================== */
 .sidebar {
   position: fixed;
   left: 0;
@@ -65,9 +59,6 @@ body {
                0 0 20px rgba(0, 210, 255, 0.4);
 }
 
-/* ==========================================================================
-   3. MENÚ DE NAVEGACIÓN
-   ========================================================================== */
 .nav-menu {
   display: flex;
   flex-direction: column;
@@ -101,9 +92,6 @@ body {
   box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
 }
 
-/* ==========================================================================
-   4. CONTENIDO PRINCIPAL Y BARRA SUPERIOR
-   ========================================================================== */
 .main-content {
   margin-left: 260px;
   padding: 20px;
@@ -143,7 +131,6 @@ body {
   color: #00d2ff;
 }
 
-/* Clases de organización limpia para las cabeceras */
 .flex-header {
   display: flex;
   justify-content: space-between;
@@ -161,9 +148,6 @@ body {
   font-size: 14px;
 }
 
-/* ==========================================================================
-   5. TARJETAS (CARDS)
-   ========================================================================== */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -227,7 +211,6 @@ body {
   opacity: 1;
 }
 
-/* Variantes para las vistas internas de tarjetas */
 .card-left {
   text-align: left;
   cursor: default;
@@ -237,9 +220,6 @@ body {
   margin-top: 15px;
 }
 
-/* ==========================================================================
-   6. BLOQUES DE MÉTRICAS Y ESTADÍSTICAS
-   ========================================================================== */
 .stats-section {
   margin-top: 50px;
   padding: 30px;
@@ -290,9 +270,6 @@ body {
   color: #87cefa;
 }
 
-/* ==========================================================================
-   7. TABLAS DE GESTIÓN Y ASISTENCIA (USUARIOS / CONTROL)
-   ========================================================================== */
 .user-table {
   width: 100%;
   border-collapse: collapse;
@@ -326,7 +303,6 @@ body {
   background: rgba(0, 210, 255, 0.1);
 }
 
-/* Etiquetas/Badges de Roles */
 .badge {
   padding: 5px 10px;
   border-radius: 20px;
@@ -346,14 +322,12 @@ body {
   border: 1px solid #00d2ff; 
 }
 
-/* Elementos de control e indicadores */
 .status-active { color: #2ed573; }
 .status-icon { font-size: 10px; margin-right: 5px; }
 .checkbox-label { color: #2ed573; cursor: pointer; }
 .checkbox-label-absent { color: #ff4757; cursor: pointer; }
 .checkbox-margin { margin-right: 8px; }
 
-/* Botones de acción en tablas */
 .btn-action {
   background: none;
   border: none;
@@ -367,9 +341,6 @@ body {
 .btn-action:hover { color: #00d2ff; }
 .btn-action.delete:hover { color: #ff4757; }
 
-/* ==========================================================================
-   8. FORMULARIOS (CONFIGURACIÓN Y REGISTRO)
-   ========================================================================== */
 .config-box {
   background: rgba(0, 30, 60, 0.7);
   backdrop-filter: blur(10px);
@@ -420,7 +391,6 @@ body {
   outline: none;
 }
 
-/* Botones Principales de Guardar / Enviar */
 .btn-save {
   background: linear-gradient(135deg, #3a7bd5, #00d2ff);
   color: white;
@@ -453,9 +423,6 @@ body {
   margin-top: 30px;
 }
 
-/* ==========================================================================
-   9. RESPONSIVE DESIGN (DISEÑO ADAPTABLE)
-   ========================================================================== */
 @media (max-width: 768px) {
   .main-content {
     margin-left: 0;
@@ -463,7 +430,7 @@ body {
   }
   
   .sidebar {
-    display: none; /* Ideal para complementar con un menú desplegable móvil a futuro */
+    display: none; 
   }
 
   .top-bar {

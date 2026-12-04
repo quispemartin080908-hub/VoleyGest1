@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoleyGest - Base de Datos de Jugadores</title>
+<link rel="icon" href="imagen/Logo.png" type="image/x-icon">
+<link rel="stylesheet" href="css/EstiloPanel.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    .categoria-titulo { color: #00d2ff; background: rgba(0,210,255,0.1); padding: 10px 15px; margin: 25px 0 15px 0; border-radius: 8px; font-size: 16px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+    .btn-editar { background: none; border: none; color: #00d2ff; cursor: pointer; font-size: 16px; transition: transform 0.2s; }
+    .btn-editar:hover { transform: scale(1.2); }
+    
+    /* Barra de búsqueda y filtros */
+    .filtros-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 15px;
+        background: rgba(0, 30, 60, 0.85);
+        border: 1px solid rgba(0, 210, 255, 0.3);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    @media (max-width: 768px) {
+        .filtros-container { grid-template-columns: 1fr; }
+    }
+    .filtro-group label { display: block; color: #87cefa; font-size: 12px; font-weight: bold; margin-bottom: 6px; text-transform: uppercase; }
+    .filtro-input, .filtro-select {
+        width: 100%;
+        padding: 10px 14px;
+        background: rgba(0, 20, 40, 0.9);
+        border: 1px solid rgba(0, 210, 255, 0.3);
+        border-radius: 8px;
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+    }
+    .filtro-input:focus, .filtro-select:focus { border-color: #00d2ff; }
+
+    /* Estilos del Modal */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+    .modal-content { background: #001e3c; border: 1px solid #00d2ff; padding: 30px; border-radius: 14px; width: 90%; max-width: 500px; color: #fff; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .select-custom { width: 100%; padding: 12px; background: rgba(0, 20, 40, 0.9); border: 1px solid rgba(0, 210, 255, 0.3); border-radius: 8px; color: #fff; font-size: 15px; outline: none; margin-top: 5px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; color: #87cefa; font-weight: 600; margin-bottom: 6px; font-size: 13px; }
+    .form-group input { width: 100%; padding: 12px; background: rgba(0, 20, 40, 0.9); border: 1px solid rgba(0, 210, 255, 0.3); border-radius: 8px; color: #fff; font-size: 15px; outline: none; }
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+<div class="sidebar">
+    <div class="logo">
+        <img src="imagen/Logo.png" alt="Logo VoleyGest">
+        <span>VoleyGest</span>
+    </div>
+    <nav class="nav-menu">
+  <a href="Panel.html" class="nav-item" id="inicioBtn">
+    <i class="fas fa-home"></i>
+    <span>Inicio</span>
+  </a>
+  <a href="estadisticas.html" class="nav-item" id="estadisticasBtn">
+    <i class="fas fa-chart-line"></i>
+    <span>Control Personal</span>
+  </a>
+  <a href="jugadores.html" class="nav-item" id="jugadoresBtn">
+    <i class="fas fa-users"></i>
+    <span>Jugadores</span>
+  </a>
+  <a href="avisos.html" class="nav-item" id="avisosBtn">
+    <i class="fas fa-bullhorn"></i>
+    <span>Avisos</span>
+  </a>
+  <a href="configuracion.html" class="nav-item" id="configuracionBtn">
+    <i class="fas fa-user-shield"></i>
+    <span>Usuarios y Roles</span>
+  </a>
+  <a href="index.html" class="nav-item" id="logoutBtn" onclick="localStorage.clear();">
+    <i class="fas fa-sign-out-alt"></i>
+    <span>Cerrar Sesión</span>
+  </a>
+</nav>
+</div>
+
+<div class="main-content">
+    <div class="content" style="padding-top: 30px;">
+        <h1 id="tituloJugadoresPagina">Nómina de Jugadores</h1>
+
+        <!-- Barra de Búsqueda y Filtros (Exclusiva para Administrador) -->
+        <div id="panelFiltrosAdmin" class="filtros-container">
+            <div class="filtro-group">
+                <label><i class="fas fa-search"></i> Buscar por Nombre o DNI</label>
+                <input type="text" id="inputBuscar" class="filtro-input" placeholder="Ej. Juan Pérez o 45678910..." oninput="filtrarJugadores()">
+            </div>
+            <div class="filtro-group">
+                <label><i class="fas fa-layer-group"></i> Filtrar Categoría</label>
+                <select id="filtroCategoria" class="filtro-select" onchange="filtrarJugadores()">
+                    <option value="todos">Todas las categorías</option>
+                    <option value="Sub-16 Formativas">Sub-16 Formativas</option>
+                    <option value="Sub-18">Sub-18</option>
+                    <option value="Primera División">Primera División</option>
+                    <option value="Mayores Mixto">Mayores Mixto</option>
+                </select>
+            </div>
+            <div class="filtro-group">
+                <label><i class="fas fa-venus-mars"></i> Filtrar Género</label>
+                <select id="filtroGenero" class="filtro-select" onchange="filtrarJugadores()">
+                    <option value="todos">Todos los géneros</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="contenedorCategoriasJugadores" style="margin-top: 20px;">
+            <p style="color: #87cefa;">Cargando jugadores desde la base de datos...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Jugador (Solo Admin) -->
+<div id="modalEditar" class="modal">
+    <div class="modal-content">
+        <span onclick="cerrarModalEditar()" style="position: absolute; right: 20px; top: 15px; cursor: pointer; font-size: 24px; color:#00d2ff;">&times;</span>
+        <h3 style="color: #00d2ff; margin-bottom: 20px;"><i class="fas fa-user-edit"></i> Editar Datos del Jugador</h3>
+        
+        <input type="hidden" id="editId">
+        <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" id="editNombre">
+        </div>
+        <div class="form-group">
+            <label>DNI / Documento</label>
+            <input type="text" id="editDni">
+        </div>
+        <div class="form-group">
+            <label>Género</label>
+            <select id="editGenero" class="select-custom">
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Categoría</label>
+            <select id="editCategoria" class="select-custom">
+                <option value="Sub-16 Formativas">Sub-16 Formativas</option>
+                <option value="Sub-18">Sub-18</option>
+                <option value="Primera División">Primera División</option>
+                <option value="Mayores Mixto">Mayores Mixto</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Posición</label>
+            <select id="editPosicion" class="select-custom">
+                <option value="Armador">Armador</option>
+                <option value="Atacante / Punta">Atacante / Punta</option>
+                <option value="Central">Central</option>
+                <option value="Opuesto">Opuesto</option>
+                <option value="Líbero">Líbero</option>
+            </select>
+        </div>
+        <button onclick="guardarEdicionJugador()" class="btn-save" style="width: 100%; margin-top: 10px;"><i class="fas fa-save"></i> Guardar Cambios</button>
+    </div>
+</div>
+
+<script>
+    const cats = ['Sub-16 Formativas', 'Sub-18', 'Primera División', 'Mayores Mixto'];
+    let listaJugadoresGlobal = [];
+
+    async function cargarJugadoresSupabase() {
+        try {
+            const rol = localStorage.getItem('voleygest_rol') || 'Jugador';
+            const panelFiltros = document.getElementById('panelFiltrosAdmin');
+
+            if (rol !== 'Administrador') {
+                if (panelFiltros) panelFiltros.style.display = 'none';
+                document.getElementById('tituloJugadoresPagina').textContent = 'Plantel del Club';
+            } else {
+                if (panelFiltros) panelFiltros.style.display = 'grid';
+            }
+
+            const { data, error } = await supabaseClient
+                .from('jugadores')
+                .select('*')
+                .order('id', { ascending: false });
+
+            if (error) {
+                console.error('Error al obtener jugadores:', error);
+                return;
+            }
+
+            listaJugadoresGlobal = data || [];
+            renderizarJugadores(listaJugadoresGlobal);
+
+        } catch (err) {
+            console.error('Error de conexión con Supabase:', err);
+        }
+    }
+
+    function filtrarJugadores() {
+        const texto = document.getElementById('inputBuscar').value.toLowerCase().trim();
+        const catFiltro = document.getElementById('filtroCategoria').value;
+        const genFiltro = document.getElementById('filtroGenero').value;
+
+        const filtrados = listaJugadoresGlobal.filter(j => {
+            const nombre = (j.nombre_completo || j.usuario || '').toLowerCase();
+            const dni = (j.dni || '').toLowerCase();
+            const categoria = (j.categoria || '');
+            const genero = (j.genero || '');
+
+            const coincideTexto = nombre.includes(texto) || dni.includes(texto);
+            const coincideCat = (catFiltro === 'todos') || categoria.toLowerCase().includes(catFiltro.toLowerCase());
+            const coincideGen = (genFiltro === 'todos') || genero.toLowerCase() === genFiltro.toLowerCase();
+
+            return coincideTexto && coincideCat && coincideGen;
+        });
+
+        renderizarJugadores(filtrados);
+    }
+
+    function renderizarJugadores(jugadores) {
+        const contenedor = document.getElementById('contenedorCategoriasJugadores');
+        contenedor.innerHTML = '';
+
+        if (jugadores.length === 0) {
+            contenedor.innerHTML = `<p style="color: #ff4757; text-align: center; padding: 20px;">No se encontraron jugadores.</p>`;
+            return;
+        }
+
+        const rol = localStorage.getItem('voleygest_rol') || 'Jugador';
+        const esAdmin = (rol === 'Administrador');
+
+        const grupos = [...cats, 'Sin Categoría'];
+
+        grupos.forEach(cat => {
+            const jugCat = cat === 'Sin Categoría'
+                ? jugadores.filter(j => !cats.some(c => (j.categoria || '').toLowerCase().includes(c.toLowerCase())))
+                : jugadores.filter(j => (j.categoria || '').toLowerCase().includes(cat.toLowerCase()));
+
+            if (jugCat.length === 0) return;
+
+            contenedor.innerHTML += `
+                <div class="categoria-titulo"><i class="fas fa-layer-group"></i> ${cat}</div>
+                <table class="user-table" style="margin-bottom: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Nombre Completo</th>
+                            <th>DNI</th>
+                            <th>Género</th>
+                            <th>Posición</th>
+                            ${esAdmin ? '<th style="text-align: center;">Acción</th>' : ''}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${jugCat.map(j => `
+                            <tr>
+                                <td><strong>${j.nombre_completo || j.usuario}</strong></td>
+                                <td>DNI: ${j.dni || 'S/N'}</td>
+                                <td>${j.genero || 'Masculino'}</td>
+                                <td>${j.posicion || 'General'}</td>
+                                ${esAdmin ? `
+                                    <td style="text-align: center;">
+                                        <button class="btn-editar" onclick="abrirModalEditar(${j.id})" title="Editar jugador"><i class="fas fa-edit"></i></button>
+                                    </td>` : ''}
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        });
+    }
+
+    function abrirModalEditar(id) {
+        const jugador = listaJugadoresGlobal.find(j => j.id == id);
+        if (!jugador) return;
+
+        document.getElementById('editId').value = jugador.id;
+        document.getElementById('editNombre').value = jugador.nombre_completo || jugador.usuario || '';
+        document.getElementById('editDni').value = jugador.dni || '';
+        document.getElementById('editGenero').value = jugador.genero || 'Masculino';
+        document.getElementById('editCategoria').value = jugador.categoria || 'Sub-16 Formativas';
+        document.getElementById('editPosicion').value = jugador.posicion || 'Armador';
+
+        document.getElementById('modalEditar').style.display = 'flex';
+    }
+
+    function cerrarModalEditar() {
+        document.getElementById('modalEditar').style.display = 'none';
+    }
+
+    async function guardarEdicionJugador() {
+        const id = document.getElementById('editId').value;
+        const nombre = document.getElementById('editNombre').value.trim();
+        const dni = document.getElementById('editDni').value.trim();
+        const genero = document.getElementById('editGenero').value;
+        const categoria = document.getElementById('editCategoria').value;
+        const posicion = document.getElementById('editPosicion').value;
+
+        const { error } = await supabaseClient.from('jugadores').update({
+            nombre_completo: nombre,
+            dni: dni,
+            genero: genero,
+            categoria: categoria,
+            posicion: posicion
+        }).eq('id', id);
+
+        if (error) {
+            alert('Error al actualizar: ' + error.message);
+            return;
+        }
+
+        cerrarModalEditar();
+        cargarJugadoresSupabase();
+    }
+
+    window.addEventListener('DOMContentLoaded', cargarJugadoresSupabase);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/proteccion.js"></script>
+</body>
+</html>

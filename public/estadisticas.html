@@ -1,71 +1,332 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoleyGest - Control Personal y Estadísticas</title>
-<link rel="icon" href="imagen/Logo.png" type="imagen/x-icon">
-<link rel="stylesheet" href="css/EstiloPanel.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoleyGest - Mi Perfil y Rendimiento</title>
+    <link rel="icon" href="imagen/Logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/EstiloPanel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .perfil-card {
+            background: rgba(0, 30, 60, 0.9);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .perfil-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .perfil-avatar {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 210, 255, 0.15);
+            border: 2px solid #00d2ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #00d2ff;
+        }
+        .perfil-info h2 {
+            color: #fff;
+            margin: 0 0 5px 0;
+            font-size: 22px;
+        }
+        .perfil-info p {
+            color: #87cefa;
+            margin: 0;
+            font-size: 14px;
+        }
+        .grid-datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .dato-item {
+            background: rgba(0, 20, 40, 0.7);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .dato-item span {
+            display: block;
+            font-size: 11px;
+            color: #87cefa;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .dato-item strong {
+            font-size: 16px;
+            color: #fff;
+        }
+        .badge-p { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; background: rgba(46, 213, 115, 0.2); color: #2ed573; border: 1px solid #2ed573; }
+        .badge-a { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; background: rgba(255, 71, 87, 0.2); color: #ff4757; border: 1px solid #ff4757; }
+        
+        .btn-volver-panel {
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid #00d2ff;
+            color: #00d2ff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .btn-volver-panel:hover { background: rgba(0, 210, 255, 0.2); }
+    </style>
 </head>
 <body>
-<div id="particles-js"></div>
-<div class="sidebar">
-    <div class="logo">
-        <img src="imagen/Logo.png" alt="Logo VoleyGest">
-        <span>VoleyGest</span>
+    <div id="particles-js"></div>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="imagen/Logo.png" alt="Logo VoleyGest">
+            <span>VoleyGest</span>
+        </div>
+        <nav class="nav-menu">
+  <a href="Panel.html" class="nav-item" id="inicioBtn">
+    <i class="fas fa-home"></i>
+    <span>Inicio</span>
+  </a>
+  <a href="estadisticas.html" class="nav-item" id="estadisticasBtn">
+    <i class="fas fa-chart-line"></i>
+    <span>Control Personal</span>
+  </a>
+  <a href="jugadores.html" class="nav-item" id="jugadoresBtn">
+    <i class="fas fa-users"></i>
+    <span>Jugadores</span>
+  </a>
+  <a href="avisos.html" class="nav-item" id="avisosBtn">
+    <i class="fas fa-bullhorn"></i>
+    <span>Avisos</span>
+  </a>
+  <a href="configuracion.html" class="nav-item" id="configuracionBtn">
+    <i class="fas fa-user-shield"></i>
+    <span>Usuarios y Roles</span>
+  </a>
+  <a href="index.html" class="nav-item" id="logoutBtn" onclick="localStorage.clear();">
+    <i class="fas fa-sign-out-alt"></i>
+    <span>Cerrar Sesión</span>
+  </a>
+</nav>
     </div>
-    <nav class="nav-menu">
-        <a href="Panel.html" class="nav-item" id="inicioBtn"><i class="fas fa-home"></i><span>Inicio</span></a>
-        <a href="estadisticas.html" class="nav-item active" id="estadisticasBtn"><i class="fas fa-chart-line"></i><span>Control Personal</span></a>
-        <a href="usuarios.html" class="nav-item" id="usuariosBtn"><i class="fas fa-users"></i><span>Usuarios</span></a>
-        <a href="configuracion.html" class="nav-item" id="configuracionBtn"><i class="fas fa-cog"></i><span>Configuración</span></a>
-        <a href="index.html" class="nav-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></a>
-    </nav>
-</div>
-
-<div class="main-content">
-    <div class="top-bar" style="display: flex; justify-content: space-between; align-items: center;">
-        <div class="welcome-text" style="font-size: 16px;">
-            ¡Bienvenido, <span id="welcomeUser" style="color: #00d2ff; font-weight: bold;">Martín Quispe</span>!
-        </div>
-        <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
-            <i class="fas fa-user-circle"></i>
-            <span>Jugador</span>
-        </div>
-    </div>
-
-    <div class="content">
-        <h1>Control Personal y Estadísticas</h1>
-        <p class="subtext">Resumen de rendimiento individual y métricas de participación en el equipo.</p>
-
-        <div class="stats-grid" style="margin-bottom: 25px;">
-            <div class="stat-item">
-                <div class="stat-value">92%</div>
-                <div class="stat-label">Asistencia General</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value" style="color: #2ed573;">Al Día</div>
-                <div class="stat-label">Estado de Cuotas</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value" style="color: #00d2ff;">Armador</div>
-                <div class="stat-label">Posición Principal</div>
-            </div>
-        </div>
-
-        <div class="config-box">
-            <h3><i class="fas fa-chart-bar"></i> Rendimiento en Entrenamientos</h3>
-            <p style="color: #87cefa; line-height: 1.6; margin-top: 10px;">
-                Tus registros se actualizan de forma automática cada vez que el cuerpo técnico guarda la asistencia diaria o se registran pagos en el sistema VoleyGest.
+    
+    <div class="main-content">
+        <div class="content" style="padding-top: 30px;">
+            <a href="Panel.html" class="btn-volver-panel"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
+            
+            <h1>Mi Perfil y Rendimiento</h1>
+            <p id="mensajeRolAdmin" style="color: #87cefa; margin-bottom: 25px; display: none;">
+                <i class="fas fa-info-circle"></i> Como Administrador visualizas una vista general de control personal.
             </p>
+
+            <!-- Tarjeta Principal del Perfil -->
+            <div class="perfil-card">
+                <div class="perfil-header">
+                    <div class="perfil-avatar">
+                        <i class="fas fa-user-shield" id="iconoAvatar"></i>
+                    </div>
+                    <div class="perfil-info">
+                        <h2 id="perfilNombre">Cargando perfil...</h2>
+                        <p id="perfilCorreo">Verificando credenciales...</p>
+                    </div>
+                </div>
+
+                <div class="grid-datos">
+                    <div class="dato-item">
+                        <span>Categoría</span>
+                        <strong id="perfilCategoria">--</strong>
+                    </div>
+                    <div class="dato-item">
+                        <span>Posición</span>
+                        <strong id="perfilPosicion">--</strong>
+                    </div>
+                    <div class="dato-item">
+                        <span>Género</span>
+                        <strong id="perfilGenero">--</strong>
+                    </div>
+                    <div class="dato-item">
+                        <span>Estado en el Club</span>
+                        <strong id="perfilEstado" style="color: #2ed573;">Activo</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Asistencias Personales -->
+            <div class="perfil-card">
+                <h3 style="color: #00d2ff; margin-bottom: 15px;"><i class="fas fa-clipboard-check"></i> Mis Asistencias Registradas</h3>
+                <div style="overflow-x: auto;">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha de Entrenamiento</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMisAsistencias">
+                            <tr><td colspan="2" style="text-align: center; color: #87cefa;">Cargando historial de asistencias...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sección de Pagos Personales -->
+            <div class="perfil-card">
+                <h3 style="color: #00d2ff; margin-bottom: 15px;"><i class="fas fa-wallet"></i> Mis Pagos y Cuotas</h3>
+                <div style="overflow-x: auto;">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Monto</th>
+                                <th>Método</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMisPagosPerfil">
+                            <tr><td colspan="4" style="text-align: center; color: #87cefa;">Cargando historial de pagos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
     </div>
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script>
-<script src="js/api.js"></script>
-<script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/proteccion.js"></script>
+    <script>
+        async function cargarMiPerfil() {
+            const usuarioLogueado = localStorage.getItem('voleygest_usuario') || '';
+            const rolLogueado = localStorage.getItem('voleygest_rol') || 'Jugador';
+
+            if (rolLogueado === 'Administrador') {
+                document.getElementById('mensajeRolAdmin').style.display = 'block';
+                document.getElementById('perfilNombre').textContent = 'Administrador General';
+                document.getElementById('perfilCorreo').textContent = `Usuario: ${usuarioLogueado}`;
+                document.getElementById('perfilCategoria').textContent = 'Gestión Total';
+                document.getElementById('perfilPosicion').textContent = 'Administrador';
+                document.getElementById('perfilGenero').textContent = '-';
+                document.getElementById('tablaMisAsistencias').innerHTML = `<tr><td colspan="2" style="text-align:center; color:#87cefa;">El administrador supervisa todo el plantel desde el panel de asistencia.</td></tr>`;
+                document.getElementById('tablaMisPagosPerfil').innerHTML = `<tr><td colspan="4" style="text-align:center; color:#87cefa;">El administrador supervisa todos los cobros desde el módulo de pagos.</td></tr>`;
+                return;
+            }
+
+            try {
+                // 1. Buscamos el ID del usuario en la tabla usuarios
+                const { data: usuarioData } = await supabaseClient
+                    .from('usuarios')
+                    .select('id, correo, usuario')
+                    .eq('usuario', usuarioLogueado)
+                    .maybeSingle();
+
+                if (!usuarioData) {
+                    document.getElementById('perfilNombre').textContent = usuarioLogueado;
+                    document.getElementById('perfilCorreo').textContent = 'Sin datos de usuario vinculados';
+                    return;
+                }
+
+                document.getElementById('perfilCorreo').textContent = usuarioData.correo || usuarioLogueado;
+
+                // 2. Buscamos la ficha de jugador conectada por usuario_id
+                let { data: jugadorData } = await supabaseClient
+                    .from('jugadores')
+                    .select('*')
+                    .eq('usuario_id', usuarioData.id)
+                    .maybeSingle();
+
+                // Respaldo por si el usuario_id aún está en NULL pero coincide el nombre
+                if (!jugadorData) {
+                    const { data: listJugs } = await supabaseClient.from('jugadores').select('*');
+                    jugadorData = (listJugs || []).find(j => 
+                        (j.nombre_completo || '').toLowerCase().includes(usuarioData.usuario.toLowerCase())
+                    );
+                }
+
+                if (!jugadorData) {
+                    document.getElementById('perfilNombre').textContent = usuarioData.usuario;
+                    document.getElementById('perfilCategoria').textContent = 'Sin Categoría Asignada';
+                    document.getElementById('perfilPosicion').textContent = 'Sin Asignar';
+                    document.getElementById('tablaMisAsistencias').innerHTML = `<tr><td colspan="2" style="text-align:center; color:#ff4757;">No tienes una ficha de jugador vinculada todavía. Contacta al administrador.</td></tr>`;
+                    document.getElementById('tablaMisPagosPerfil').innerHTML = `<tr><td colspan="4" style="text-align:center; color:#ff4757;">Sin registros vinculados.</td></tr>`;
+                    return;
+                }
+
+                // Llenamos los datos personales
+                document.getElementById('perfilNombre').textContent = jugadorData.nombre_completo || jugadorData.usuario;
+                document.getElementById('perfilCategoria').textContent = jugadorData.categoria || 'Sin Categoría';
+                document.getElementById('perfilPosicion').textContent = jugadorData.posicion || 'General';
+                document.getElementById('perfilGenero').textContent = jugadorData.genero || 'Masculino';
+                document.getElementById('perfilEstado').textContent = jugadorData.estado || 'Activo';
+
+                // 3. Cargamos las asistencias individuales de este jugador
+                const { data: asistenciasData } = await supabaseClient
+                    .from('asistencias')
+                    .select('*')
+                    .eq('jugador_id', jugadorData.id)
+                    .order('fecha', { ascending: false });
+
+                const tbodyAsis = document.getElementById('tablaMisAsistencias');
+                if (!asistenciasData || asistenciasData.length === 0) {
+                    tbodyAsis.innerHTML = `<tr><td colspan="2" style="text-align:center; color:#87cefa;">No tienes asistencias registradas.</td></tr>`;
+                } else {
+                    tbodyAsis.innerHTML = asistenciasData.map(a => {
+                        const presente = (a.estado_asistencia || '').toLowerCase() === 'presente';
+                        return `
+                            <tr>
+                                <td><strong>${a.fecha}</strong></td>
+                                <td><span class="${presente ? 'badge-p' : 'badge-a'}">${a.estado_asistencia || 'Ausente'}</span></td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                // 4. Cargamos los pagos personales de este jugador
+                const { data: pagosData } = await supabaseClient
+                    .from('pagos')
+                    .select('*')
+                    .eq('jugador_id', jugadorData.id);
+
+                const tbodyPagos = document.getElementById('tablaMisPagosPerfil');
+                if (!pagosData || pagosData.length === 0) {
+                    tbodyPagos.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#87cefa;">No tienes pagos registrados.</td></tr>`;
+                } else {
+                    tbodyPagos.innerHTML = pagosData.map(p => {
+                        const pagado = (p.estado_pago || '').toUpperCase() === 'PAGO';
+                        return `
+                            <tr>
+                                <td><strong>${p.concepto}</strong></td>
+                                <td>$${p.monto || 0}</td>
+                                <td>${p.metodo_pago || 'Efectivo'}</td>
+                                <td><span class="${pagado ? 'badge-p' : 'badge-a'}">${pagado ? 'PAGO / AL DÍA' : 'PENDIENTE'}</span></td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+            } catch (err) {
+                console.error('Error al cargar perfil:', err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', cargarMiPerfil);
+    </script>
 </body>
 </html>

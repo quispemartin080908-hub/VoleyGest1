@@ -3,10 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VoleyGest</title>
-  <link rel="icon" href="imagen/Logo.png" type="imagen/x-icon">
+  <title>VoleyGest - Panel Principal</title>
+  <link rel="icon" href="imagen/Logo.png" type="image/x-icon">
   <link rel="stylesheet" href="css/EstiloPanel.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .panel-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+    .panel-header h1 {
+      font-size: 26px;
+      color: #fff;
+      margin: 0;
+    }
+    .badge-rol {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 10px;
+      background: rgba(0, 210, 255, 0.15);
+      border: 1px solid #00d2ff;
+      color: #00d2ff;
+      vertical-align: middle;
+    }
+
+    .section-title {
+      color: #fff;
+      font-size: 17px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+      padding-bottom: 8px;
+    }
+
+    /* Tarjetas de Navegación */
+    .grid-panel-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .card-panel-pro {
+      background: rgba(0, 30, 60, 0.9);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      border-radius: 14px;
+      padding: 32px 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-panel-pro:hover {
+      transform: translateY(-6px);
+      border-color: #00d2ff;
+      box-shadow: 0 15px 35px rgba(0, 210, 255, 0.2);
+    }
+    .card-panel-pro i {
+      font-size: 38px;
+      color: #00d2ff;
+      margin-bottom: 18px;
+      background: rgba(0, 210, 255, 0.1);
+      padding: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+    }
+    .card-panel-pro h3 {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .card-panel-pro p {
+      font-size: 13px;
+      color: #87cefa;
+      line-height: 1.4;
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
   <div id="particles-js"></div>
@@ -18,95 +98,106 @@
     </div>
     
     <nav class="nav-menu">
-      <a href="Panel.html" class="nav-item active" id="inicioBtn">
-        <i class="fas fa-home"></i>
-        <span>Inicio</span>
-      </a>
-      <a href="estadisticas.html" class="nav-item" id="estadisticasBtn">
-        <i class="fas fa-chart-line"></i>
-        <span>Control Personal</span>
-      </a>
-      <a href="usuarios.html" class="nav-item" id="usuariosBtn">
-        <i class="fas fa-users"></i>
-        <span>Usuarios</span>
-      </a>
-      <a href="configuracion.html" class="nav-item" id="configuracionBtn">
-        <i class="fas fa-cog"></i>
-        <span>Configuración</span>
-      </a>
-      <a href="index.html" class="nav-item" id="logoutBtn">
-        <i class="fas fa-sign-out-alt"></i>
-        <span>Cerrar Sesión</span>
-      </a>
-    </nav>
+  <a href="Panel.html" class="nav-item" id="inicioBtn">
+    <i class="fas fa-home"></i>
+    <span>Inicio</span>
+  </a>
+  <a href="estadisticas.html" class="nav-item" id="estadisticasBtn">
+    <i class="fas fa-chart-line"></i>
+    <span>Control Personal</span>
+  </a>
+  <a href="jugadores.html" class="nav-item" id="jugadoresBtn">
+    <i class="fas fa-users"></i>
+    <span>Jugadores</span>
+  </a>
+  <a href="avisos.html" class="nav-item" id="avisosBtn">
+    <i class="fas fa-bullhorn"></i>
+    <span>Avisos</span>
+  </a>
+  <a href="configuracion.html" class="nav-item" id="configuracionBtn">
+    <i class="fas fa-user-shield"></i>
+    <span>Usuarios y Roles</span>
+  </a>
+  <a href="index.html" class="nav-item" id="logoutBtn" onclick="localStorage.clear();">
+    <i class="fas fa-sign-out-alt"></i>
+    <span>Cerrar Sesión</span>
+  </a>
+</nav>
   </div>
 
   <div class="main-content">
-    <div class="top-bar" style="display: flex; justify-content: space-between; align-items: center;">
+    <div class="content" style="padding-top: 30px;">
       
-      <div class="welcome-text" style="font-size: 16px;">
-        ¡Bienvenido, <span id="welcomeUser" style="color: #00d2ff; font-weight: bold;">Martín Quispe</span>!
+      <!-- Encabezado simplificado -->
+      <div class="panel-header">
+        <h1>Panel Principal <span id="badgeRol" class="badge-rol">Cargando...</span></h1>
       </div>
 
-      <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-user-circle"></i>
-        <span>Jugador</span>
-      </div>
-      
-    </div>
-
-    <div class="content">
-      
-      <div class="cards">
-        <div class="card" onclick="window.location.href='registrar-usuario.html'">
+      <!-- Módulos de Acceso Rápido -->
+      <h3 class="section-title"></h3>
+      <div class="grid-panel-cards">
+        <div class="card-panel-pro" id="cardRegistrarJugador" onclick="window.location.href='registrar-usuario.html'" style="display: none;">
+          <i class="fas fa-user-plus"></i>
           <h3>Registrar Jugador</h3>
-          <p>Registra nuevos jugadores</p>
-          <div class="card-footer">
-            <span>Haz clic para registrar </span>
-          </div>
+          <p>Agrega nuevos jugadores al sistema y asigna sus categorías y posiciones</p>
+        </div>
+
+        <div class="card-panel-pro" id="cardMiPerfil" onclick="window.location.href='estadisticas.html'" style="display: none;">
+          <i class="fas fa-id-card"></i>
+          <h3>Mi Perfil y Rendimiento</h3>
+          <p>Consulta tus asistencias individuales, categoría y estado personal</p>
         </div>
         
-        <div class="card" onclick="window.location.href='asistencia.html'">
+        <div class="card-panel-pro" onclick="window.location.href='asistencia.html'">
+          <i class="fas fa-clipboard-check"></i>
           <h3>Asistencia</h3>
-          <p>Control de asistencia diaria</p>
-          <div class="card-footer">
-            <span>Haz clic para marcar la asistencia</span>
-          </div>
+          <p>Lleva el control de asistencia diaria dividido por categorías y géneros</p>
         </div>
         
-        <div class="card" onclick="window.location.href='pagos.html'">
+        <div class="card-panel-pro" onclick="window.location.href='pagos.html'">
+          <i class="fas fa-file-invoice-dollar"></i>
           <h3>Pagos</h3>
-          <p>Gestión de pagos</p>
-          <div class="card-footer">
-            <span>Haz clic para gestionar los pagos </span>
-          </div>
+          <p>Gestiona cuotas mensuales, torneos, rifas e indumentaria del equipo</p>
         </div>
         
-        <div class="card" onclick="window.location.href='entrenamientos.html'">
-          <h3>Cronograma de entrenamientos</h3>
-          <p>Rutinas de ejercicios</p>
-          <div class="card-footer">
-            <span>Haz clic para ver los entrenamientos</span>
-          </div>
+        <div class="card-panel-pro" onclick="window.location.href='entrenamientos.html'">
+          <i class="fas fa-dumbbell"></i>
+          <h3>Cronograma de Entrenamientos</h3>
+          <p>Visualiza y marca las rutinas, ejercicios y progreso semanal</p>
         </div>
       </div>
 
     </div>
   </div>
   
-<!-- 1. Librería oficial de Supabase desde el CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <!-- 2. Archivo de configuración (ruta corregida sin 'public/') -->
-    <script src="api/config.js"></script>
-    
-    <!-- 3. Lógica del CRUD -->
-    <script src="js/api.js"></script>
-    
-    <!-- 4. Control general de la interfaz -->
-    <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/proteccion.js"></script>
+  <script src="js/main.js"></script>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      configurarVistaPorRol();
+    });
 
+    function configurarVistaPorRol() {
+      const rol = localStorage.getItem('voleygest_rol') || 'Jugador';
+      document.getElementById('badgeRol').textContent = rol;
 
+      if (rol === 'Administrador') {
+        document.getElementById('cardRegistrarJugador').style.display = 'flex';
+        document.getElementById('cardMiPerfil').style.display = 'none';
+      } else {
+        // Si es Jugador, ocultamos la tarjeta de registrar y mostramos su perfil personal
+        document.getElementById('cardRegistrarJugador').style.display = 'none';
+        document.getElementById('cardMiPerfil').style.display = 'flex';
+      }
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem('voleygest_rol');
+      localStorage.removeItem('voleygest_usuario');
+    }
+  </script>
 </body>
 </html>

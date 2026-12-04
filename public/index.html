@@ -32,9 +32,7 @@
     </form>
 </div>
 
-<!-- 1. PRIMERO LA LIBRERÍA DE SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- 2. SEGUNDO TU CONFIGURACIÓN -->
 <script src="js/config.js"></script>
 
 <script>
@@ -44,6 +42,7 @@ async function iniciarSesion(event) {
     const pass = document.getElementById('contraseña').value.trim();
 
     try {
+        // Verificamos en Supabase que el usuario exista y traemos su información (incluyendo el rol)
         const { data, error } = await supabaseClient
             .from('usuarios')
             .select('*')
@@ -55,6 +54,11 @@ async function iniciarSesion(event) {
             alert('Usuario o contraseña incorrectos.');
             return;
         }
+
+        // Extraemos automáticamente el rol guardado en la base de datos (por defecto 'Jugador' si está vacío)
+        const rolUsuario = data.rol ? data.rol.trim() : 'Jugador';
+        localStorage.setItem('voleygest_rol', rolUsuario);
+        localStorage.setItem('voleygest_usuario', data.usuario);
 
         alert('¡Bienvenido, ' + data.usuario + '!');
         window.location.href = 'Panel.html';

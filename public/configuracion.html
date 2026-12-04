@@ -3,11 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VoleyGest - Configuración</title>
-  <link rel="icon" href="imagen/Logo.png" type="imagen/x-icon">
+  <title>VoleyGest - Gestión de Usuarios y Roles</title>
+  <link rel="icon" href="imagen/Logo.png" type="image/x-icon">
   <link rel="stylesheet" href="css/EstiloPanel.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+  <style>
+    .header-modulo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .header-modulo h1 {
+      font-size: 26px;
+      color: #fff;
+      margin: 0;
+    }
+    .badge-admin {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      background: rgba(0, 210, 255, 0.15);
+      border: 1px solid #00d2ff;
+      color: #00d2ff;
+    }
+
+    /* Buscador */
+    .barra-busqueda {
+      background: rgba(0, 30, 60, 0.85);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+    .barra-busqueda input {
+      width: 100%;
+      padding: 10px 15px;
+      background: rgba(0, 20, 40, 0.9);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .barra-busqueda input:focus {
+      border-color: #00d2ff;
+    }
+
+    /* Badges de Roles */
+    .rol-tag {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .rol-admin {
+      background: rgba(0, 230, 118, 0.15);
+      color: #00e676;
+      border: 1px solid rgba(0, 230, 118, 0.4);
+    }
+    .rol-jugador {
+      background: rgba(0, 210, 255, 0.15);
+      color: #00d2ff;
+      border: 1px solid rgba(0, 210, 255, 0.4);
+    }
+
+    /* Botones de Acción */
+    .acciones-cell {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-accion {
+      border: none;
+      padding: 7px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: transform 0.2s, opacity 0.2s;
+      color: #fff;
+    }
+    .btn-accion:hover {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+    .btn-rol { background: #0072ff; }
+    .btn-pass { background: #ff9800; }
+    .btn-del { background: #ff4757; }
+
+    /* Modales */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+    }
+    .modal-content {
+      background: #001e3c;
+      border: 1px solid #00d2ff;
+      padding: 28px;
+      border-radius: 14px;
+      width: 90%;
+      max-width: 420px;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      color: #87cefa;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px;
+      background: rgba(0, 20, 40, 0.9);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+  </style>
 </head>
 <body>
   <div id="particles-js"></div>
@@ -17,101 +149,269 @@
       <img src="imagen/Logo.png" alt="Logo VoleyGest">
       <span>VoleyGest</span>
     </div>
-    
     <nav class="nav-menu">
-      <a href="Panel.html" class="nav-item" id="inicioBtn">
-        <i class="fas fa-home"></i>
-        <span>Inicio</span>
-      </a>
-      <a href="estadisticas.html" class="nav-item" id="estadisticasBtn">
-        <i class="fas fa-chart-line"></i>
-        <span>Control Personal</span>
-      </a>
-      <a href="usuarios.html" class="nav-item" id="usuariosBtn">
-        <i class="fas fa-users"></i>
-        <span>Usuarios</span>
-      </a>
-      <a href="configuracion.html" class="nav-item active" id="configuracionBtn">
-        <i class="fas fa-cog"></i>
-        <span>Configuración</span>
-      </a>
-      <a href="index.html" class="nav-item" id="logoutBtn">
-        <i class="fas fa-sign-out-alt"></i>
-        <span>Cerrar Sesión</span>
-      </a>
+      <a href="Panel.html" class="nav-item" id="inicioBtn"><i class="fas fa-home"></i><span>Inicio</span></a>
+      <a href="estadisticas.html" class="nav-item" id="estadisticasBtn"><i class="fas fa-chart-line"></i><span>Control Personal</span></a>
+      <a href="jugadores.html" class="nav-item" id="jugadoresBtn"><i class="fas fa-users"></i><span>Jugadores</span></a>
+      <a href="avisos.html" class="nav-item" id="avisosBtn"><i class="fas fa-bullhorn"></i><span>Avisos</span></a>
+      <a href="configuracion.html" class="nav-item active" id="configuracionBtn"><i class="fas fa-user-shield"></i><span>Usuarios y Roles</span></a>
+      <a href="index.html" class="nav-item" id="logoutBtn" onclick="localStorage.clear();"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></a>
     </nav>
   </div>
 
   <div class="main-content">
-    <div class="top-bar" style="display: flex; justify-content: space-between; align-items: center;">
+    <div class="content" style="padding-top: 30px;">
       
-      <div class="welcome-text" style="font-size: 16px;">
-        ¡Bienvenido, <span id="welcomeUser" style="color: #00d2ff; font-weight: bold;">Martín Quispe</span>!
+      <div class="header-modulo">
+        <h1>Gestión de Usuarios y Roles</h1>
+        <span class="badge-admin"><i class="fas fa-lock"></i> Acceso Exclusivo Administrador</span>
       </div>
 
-      <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-user-circle"></i>
-        <span>Jugador</span>
+      <div class="barra-busqueda">
+        <i class="fas fa-search" style="color: #00d2ff; font-size: 18px;"></i>
+        <input type="text" id="buscarUsuarioInput" placeholder="Buscar cuenta por nombre de usuario, correo o rol..." oninput="filtrarCuentas()">
       </div>
-      
-    </div>
 
-    <div class="content">
-      <h1>Configuración del Sistema</h1>
-      
-      <div class="grid-two-columns">
-        
-        <div class="config-box">
-          <h3><i class="fas fa-user"></i> Datos del Perfil</h3>
-          <form>
-            <div class="form-group">
-              <label>Nombre de Usuario</label>
-              <input type="text" value="Martín Quispe">
-            </div>
-            <div class="form-group">
-              <label>Rol</label>
-              <input type="text" value="Armador Principal">
-            </div>
-            <div class="form-group">
-              <label>Correo Electrónico</label>
-              <input type="email" value="martin.quispe@email.com">
-            </div>
-            <button type="submit" class="btn-save">Guardar Cambios</button>
-          </form>
-        </div>
-
-        <div class="config-box">
-          <h3><i class="fas fa-lock"></i> Cambiar Contraseña</h3>
-          <form>
-            <div class="form-group">
-              <label>Contraseña Actual</label>
-              <input type="password" placeholder="••••••••">
-            </div>
-            <div class="form-group">
-              <label>Nueva Contraseña</label>
-              <input type="password" placeholder="Nueva contraseña">
-            </div>
-            <button type="submit" class="btn-save">Actualizar Contraseña</button>
-          </form>
-        </div>
-
+      <div style="overflow-x: auto;">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Usuario</th>
+              <th>Correo Electrónico</th>
+              <th>Rol Asignado</th>
+              <th style="text-align: center;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaUsuariosBody">
+            <tr>
+              <td colspan="5" style="text-align: center; color: #87cefa; padding: 20px;">Cargando cuentas registradas...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
     </div>
   </div>
 
+  <!-- Modal Cambiar Rol -->
+  <div id="modalCambiarRol" class="modal">
+    <div class="modal-content">
+      <span onclick="cerrarModales()" style="position: absolute; right: 20px; top: 15px; cursor: pointer; font-size: 22px; color:#00d2ff;">&times;</span>
+      <h3 style="color: #00d2ff; margin-bottom: 18px;"><i class="fas fa-user-tag"></i> Modificar Permisos de Rol</h3>
+      <input type="hidden" id="rolUserId">
+      <p id="rolUserNombre" style="color: #a0c4e2; font-size: 14px; margin-bottom: 15px;"></p>
+      
+      <div class="form-group">
+        <label>Seleccionar Nuevo Rol</label>
+        <select id="selectNuevoRol">
+          <option value="Jugador">Jugador (Acceso estándar)</option>
+          <option value="Administrador">Administrador (Control total)</option>
+        </select>
+      </div>
+      <button onclick="guardarNuevoRol()" class="btn-save" style="width: 100%;"><i class="fas fa-check"></i> Actualizar Rol</button>
+    </div>
+  </div>
 
-<!-- 1. Librería oficial de Supabase desde el CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <!-- 2. Archivo de configuración (ruta corregida sin 'public/') -->
-    <script src="api/config.js"></script>
-    
-    <!-- 3. Lógica del CRUD -->
-    <script src="js/api.js"></script>
-    
-    <!-- 4. Control general de la interfaz -->
-    <script src="js/main.js"></script>
+  <!-- Modal Restablecer Contraseña -->
+  <div id="modalResetPass" class="modal">
+    <div class="modal-content">
+      <span onclick="cerrarModales()" style="position: absolute; right: 20px; top: 15px; cursor: pointer; font-size: 22px; color:#00d2ff;">&times;</span>
+      <h3 style="color: #ff9800; margin-bottom: 18px;"><i class="fas fa-key"></i> Restablecer Contraseña</h3>
+      <input type="hidden" id="passUserId">
+      <p id="passUserNombre" style="color: #a0c4e2; font-size: 14px; margin-bottom: 15px;"></p>
+      
+      <div class="form-group">
+        <label>Nueva Contraseña</label>
+        <input type="text" id="inputNuevaPass" placeholder="Escribe la nueva clave...">
+      </div>
+      <button onclick="guardarNuevaPass()" class="btn-save" style="width: 100%; background: #ff9800;"><i class="fas fa-save"></i> Guardar Contraseña</button>
+    </div>
+  </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/proteccion.js"></script>
+  <script src="js/main.js"></script>
 
+  <script>
+    let cuentasGlobal = [];
+    const usuarioActual = localStorage.getItem('voleygest_usuario') || '';
+
+    // Función puente para evitar el error de main.js si busca "obtenerUsuarios"
+    function obtenerUsuarios() {
+      cargarUsuarios();
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const rol = localStorage.getItem('voleygest_rol') || 'Jugador';
+      
+      // Bloqueo estricto: Si no es Administrador, lo expulsa al Panel
+      if (rol !== 'Administrador') {
+        alert('Acceso denegado. Este módulo es exclusivo para Administradores.');
+        window.location.href = 'Panel.html';
+        return;
+      }
+
+      await cargarUsuarios();
+    });
+
+    async function cargarUsuarios() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('usuarios')
+          .select('id, usuario, correo, rol')
+          .order('id', { ascending: true });
+
+        if (error) {
+          console.error('Error al cargar usuarios:', error);
+          return;
+        }
+
+        cuentasGlobal = data || [];
+        renderizarTablaUsuarios(cuentasGlobal);
+      } catch (err) {
+        console.error('Error de conexión:', err);
+      }
+    }
+
+    function filtrarCuentas() {
+      const texto = document.getElementById('buscarUsuarioInput').value.toLowerCase().trim();
+      const filtradas = cuentasGlobal.filter(u => 
+        (u.usuario || '').toLowerCase().includes(texto) ||
+        (u.correo || '').toLowerCase().includes(texto) ||
+        (u.rol || '').toLowerCase().includes(texto)
+      );
+      renderizarTablaUsuarios(filtradas);
+    }
+
+    function renderizarTablaUsuarios(lista) {
+      const tbody = document.getElementById('tablaUsuariosBody');
+      tbody.innerHTML = '';
+
+      if (lista.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #ff4757; padding: 20px;">No se encontraron cuentas.</td></tr>`;
+        return;
+      }
+
+      lista.forEach(u => {
+        const esAdmin = (u.rol === 'Administrador');
+        const esMismaCuenta = (u.usuario === usuarioActual);
+
+        tbody.innerHTML += `
+          <tr>
+            <td>#${u.id}</td>
+            <td><strong>${u.usuario}</strong> ${esMismaCuenta ? '<small style="color:#87cefa;">(Tú)</small>' : ''}</td>
+            <td>${u.correo || 'Sin correo'}</td>
+            <td>
+              <span class="rol-tag ${esAdmin ? 'rol-admin' : 'rol-jugador'}">
+                <i class="fas ${esAdmin ? 'fa-shield-alt' : 'fa-volleyball-ball'}"></i> ${u.rol}
+              </span>
+            </td>
+            <td>
+              <div class="acciones-cell">
+                <button class="btn-accion btn-rol" onclick="abrirModalRol(${u.id}, '${u.usuario}', '${u.rol}')" title="Cambiar Rol">
+                  <i class="fas fa-user-cog"></i>
+                </button>
+                <button class="btn-accion btn-pass" onclick="abrirModalPass(${u.id}, '${u.usuario}')" title="Restablecer Contraseña">
+                  <i class="fas fa-key"></i>
+                </button>
+                ${!esMismaCuenta ? `
+                  <button class="btn-accion btn-del" onclick="eliminarCuenta(${u.id}, '${u.usuario}')" title="Eliminar Cuenta">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // --- Funciones de Modales y Operaciones CRUD ---
+    function abrirModalRol(id, nombre, rolActual) {
+      document.getElementById('rolUserId').value = id;
+      document.getElementById('rolUserNombre').textContent = `Usuario seleccionado: ${nombre}`;
+      document.getElementById('selectNuevoRol').value = rolActual;
+      document.getElementById('modalCambiarRol').style.display = 'flex';
+    }
+
+    async function guardarNuevoRol() {
+      const id = document.getElementById('rolUserId').value;
+      const nuevoRol = document.getElementById('selectNuevoRol').value;
+
+      const { error } = await supabaseClient
+        .from('usuarios')
+        .update({ rol: nuevoRol })
+        .eq('id', id);
+
+      if (error) {
+        alert('Error al actualizar rol: ' + error.message);
+        return;
+      }
+
+      cerrarModales();
+      await cargarUsuarios();
+    }
+
+    function abrirModalPass(id, nombre) {
+      document.getElementById('passUserId').value = id;
+      document.getElementById('passUserNombre').textContent = `Asignar nueva clave para: ${nombre}`;
+      document.getElementById('inputNuevaPass').value = '';
+      document.getElementById('modalResetPass').style.display = 'flex';
+    }
+
+    async function guardarNuevaPass() {
+      const id = document.getElementById('passUserId').value;
+      const nuevaPass = document.getElementById('inputNuevaPass').value.trim();
+
+      if (nuevaPass.length < 4) {
+        alert('La contraseña debe tener al menos 4 caracteres.');
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from('usuarios')
+        .update({ password: nuevaPass })
+        .eq('id', id);
+
+      if (error) {
+        alert('Error al actualizar contraseña: ' + error.message);
+        return;
+      }
+
+      alert('Contraseña actualizada correctamente.');
+      cerrarModales();
+    }
+
+    async function eliminarCuenta(id, nombre) {
+      const confirmar = confirm(`¿Estás seguro de eliminar permanentemente la cuenta de "${nombre}"?\nEsto también desvinculará o eliminará su ficha de jugador.`);
+      if (!confirmar) return;
+
+      // 1. Eliminamos primero su ficha en 'jugadores' si existe para evitar errores de llave foránea
+      await supabaseClient
+        .from('jugadores')
+        .delete()
+        .eq('usuario_id', id);
+
+      // 2. Eliminamos la cuenta de 'usuarios'
+      const { error } = await supabaseClient
+        .from('usuarios')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('No se pudo eliminar la cuenta: ' + error.message);
+        return;
+      }
+
+      await cargarUsuarios();
+    }
+
+    function cerrarModales() {
+      document.getElementById('modalCambiarRol').style.display = 'none';
+      document.getElementById('modalResetPass').style.display = 'none';
+    }
+  </script>
 </body>
 </html>
